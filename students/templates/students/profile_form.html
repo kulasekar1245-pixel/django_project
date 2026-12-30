@@ -1,0 +1,9 @@
+<h2>Add Profile - {{ student.name }}</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <label>Address</label><br />
+  <textarea name="address"></textarea><br /><br />
+  <label>Profile Image</label><br />
+  <input type="file" name="profile_image" /><br /><br />
+  <button type="submit">Save Profile</button>
+</form>

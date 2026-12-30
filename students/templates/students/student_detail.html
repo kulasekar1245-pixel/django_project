@@ -1,0 +1,13 @@
+<h2>{{ student.name }}</h2>
+<p>Age: {{ student.age }}</p>
+<p>Email: {{ student.email }}</p>
+<p>Course: {{ student.course }}</p>
+{% if student.studentprofile %}
+  <h3>Profile</h3>
+  <p>Address: {{ student.studentprofile.address }}</p>
+  {% if student.studentprofile.profile_image %}
+    <img src="{{ student.studentprofile.profile_image.url }}" width="150">
+  {% endif %}
+{% else %}
+  <a href="{% url 'student_profile' student.id %}">Add Profile</a>
+{% endif %}
